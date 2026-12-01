@@ -38,7 +38,7 @@ export default function SearchBar({ open, value, onChange }: Props) {
       style={[style, { overflow: "hidden" }]}
       pointerEvents={open ? "auto" : "none"}
     >
-      <View className="h-[52px] flex-row items-center bg-slate-900 border border-slate-800 rounded-2xl px-4">
+      <View className="h-[52px] flex-row items-center bg-card border border-line rounded-2xl px-4">
         <Ionicons name="search" size={18} color="#64748B" />
         <TextInput
           ref={inputRef}
@@ -49,7 +49,7 @@ export default function SearchBar({ open, value, onChange }: Props) {
           returnKeyType="search"
           autoCapitalize="none"
           autoCorrect={false}
-          className="flex-1 text-base text-white mx-3"
+          className="flex-1 text-base text-ink mx-3"
         />
         {value.length > 0 && (
           <Pressable onPress={() => onChange("")} hitSlop={10}>

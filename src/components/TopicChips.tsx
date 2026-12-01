@@ -46,7 +46,7 @@ export default function TopicChips({ topics, active, onChange }: Props) {
       <View className="flex-row gap-2">
         <Animated.View
           style={pill}
-          className="absolute top-0 bottom-0 left-0 rounded-full bg-indigo-500"
+          className="absolute top-0 bottom-0 left-0 rounded-full bg-accent-500"
         />
         {topics.map((t) => {
           const on = t.id === active;
@@ -62,11 +62,11 @@ export default function TopicChips({ topics, active, onChange }: Props) {
                 }));
               }}
               className={`px-4 py-2 rounded-full border ${
-                on ? "border-transparent" : "border-slate-800"
+                on ? "border-transparent" : "border-line"
               }`}
             >
               <Text
-                className={`text-sm font-semibold ${on ? "text-white" : "text-slate-400"}`}
+                className={`text-sm font-semibold ${on ? "text-ink" : "text-muted"}`}
               >
                 {t.label}
               </Text>

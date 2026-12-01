@@ -18,14 +18,14 @@ export default function StateView({
   return (
     <View className="items-center justify-center px-10 pt-24">
       <Text className="text-6xl mb-4">{emoji}</Text>
-      <Text className="text-xl font-bold text-white text-center">{title}</Text>
-      <Text className="text-slate-400 text-center mt-2">{body}</Text>
+      <Text className="text-xl font-bold text-ink text-center">{title}</Text>
+      <Text className="text-muted text-center mt-2">{body}</Text>
       {action && (
         <Pressable
           onPress={onAction}
-          className="mt-6 h-12 px-8 rounded-full bg-indigo-500 items-center justify-center active:opacity-80"
+          className="mt-6 h-12 px-8 rounded-full bg-accent-500 items-center justify-center active:opacity-80"
         >
-          <Text className="text-white font-semibold">{action}</Text>
+          <Text className="text-ink font-semibold">{action}</Text>
         </Pressable>
       )}
     </View>

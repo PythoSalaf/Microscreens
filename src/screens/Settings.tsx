@@ -2,7 +2,6 @@ import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
-import { StatusBar } from "expo-status-bar";
 import {
   Alert,
   Linking,
@@ -12,13 +11,16 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import AccentPicker from "../components/AccentPicker";
 import PillSelect from "../components/PillSelect";
 import SegmentedControl from "../components/SegmentedControl";
 import SettingsRow from "../components/SettingsRow";
 import SettingsSection from "../components/SettingsSection";
+import ThemedStatusBar from "../components/ThemedStatusBar";
 import ToggleSwitch from "../components/ToggleSwitch";
 import { TOPICS } from "../data/topics";
 import { useHaptics } from "../hooks/useHaptics";
+import { useThemeColors } from "../hooks/useThemeColors";
 import { persister, queryClient } from "../lib/queryClient";
 import { useAuth } from "../store/useAuth";
 import { useSaved } from "../store/useSaved";
@@ -29,16 +31,21 @@ const REPO_URL = "https://github.com/PythoSalaf/Microscreens";
 export default function Settings() {
   const router = useRouter();
   const { tap } = useHaptics();
+  const c = useThemeColors();
 
   const {
     defaultTopic,
     density,
     textSize,
     haptics,
+    themeMode,
+    accent,
     setDefaultTopic,
     setDensity,
     setTextSize,
     setHaptics,
+    setThemeMode,
+    setAccent,
   } = useSettings();
 
   const version = Constants.expoConfig?.version ?? "1.0.0";
@@ -80,17 +87,17 @@ export default function Settings() {
     );
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-950">
-      <StatusBar style="light" />
+    <SafeAreaView className="flex-1 bg-app">
+      <ThemedStatusBar />
 
       <View className="flex-row items-center px-6 pt-2 pb-4">
         <Pressable
           onPress={() => router.back()}
-          className="w-11 h-11 rounded-full bg-slate-900 border border-slate-800 items-center justify-center active:opacity-80"
+          className="items-center justify-center border rounded-full w-11 h-11 bg-card border-line active:opacity-80"
         >
-          <Ionicons name="chevron-back" size={22} color="#E2E8F0" />
+          <Ionicons name="chevron-back" size={22} color={c.ink} />
         </Pressable>
-        <Text className="text-3xl font-black text-white ml-4">Settings</Text>
+        <Text className="ml-4 text-3xl font-black text-ink">Settings</Text>
       </View>
 
       <ScrollView
@@ -101,7 +108,45 @@ export default function Settings() {
           paddingBottom: 40,
         }}
       >
-        <SettingsSection title="FEED">
+        <SettingsSection title="APPEARANCE">
+          <SettingsRow
+            icon="contrast-outline"
+            title="Theme"
+            subtitle="Light, dark, or follow your phone"
+            stacked
+          >
+            <SegmentedControl
+              options={[
+                { value: "light", label: "Light" },
+                { value: "dark", label: "Dark" },
+                { value: "system", label: "System" },
+              ]}
+              value={themeMode}
+              onChange={(v) => {
+                tap();
+                setThemeMode(v);
+              }}
+            />
+          </SettingsRow>
+
+          <SettingsRow
+            icon="color-palette-outline"
+            title="Accent colour"
+            subtitle="Tabs, buttons and highlights"
+            stacked
+            last
+          >
+            <AccentPicker
+              value={accent}
+              onChange={(v) => {
+                tap();
+                setAccent(v);
+              }}
+            />
+          </SettingsRow>
+        </SettingsSection>
+
+        <SettingsSection title="FEED" delay={80}>
           <SettingsRow
             icon="pricetag-outline"
             title="Default topic"
@@ -139,7 +184,7 @@ export default function Settings() {
           </SettingsRow>
         </SettingsSection>
 
-        <SettingsSection title="READING" delay={80}>
+        <SettingsSection title="READING" delay={160}>
           <SettingsRow
             icon="text-outline"
             title="Reading size"
@@ -159,13 +204,13 @@ export default function Settings() {
                 setTextSize(v);
               }}
             />
-            <Text className={`mt-4 text-slate-300 ${TEXT_CLASSES[textSize]}`}>
+            <Text className={`mt-4 text-body ${TEXT_CLASSES[textSize]}`}>
               Preview: this is how comments will look on the story screen.
             </Text>
           </SettingsRow>
         </SettingsSection>
 
-        <SettingsSection title="FEEL" delay={160}>
+        <SettingsSection title="FEEL" delay={240}>
           <SettingsRow
             icon="phone-portrait-outline"
             title="Haptic feedback"
@@ -182,7 +227,7 @@ export default function Settings() {
           </SettingsRow>
         </SettingsSection>
 
-        <SettingsSection title="DATA" delay={240}>
+        <SettingsSection title="DATA" delay={320}>
           <SettingsRow
             icon="trash-outline"
             title="Clear cached stories"
@@ -204,9 +249,9 @@ export default function Settings() {
           />
         </SettingsSection>
 
-        <SettingsSection title="ABOUT" delay={320}>
+        <SettingsSection title="ABOUT" delay={400}>
           <SettingsRow icon="information-circle-outline" title="Version">
-            <Text className="text-slate-400">{version}</Text>
+            <Text className="text-muted">{version}</Text>
           </SettingsRow>
           <SettingsRow
             icon="logo-github"
@@ -217,8 +262,8 @@ export default function Settings() {
           />
         </SettingsSection>
 
-        <Text className="text-center text-xs text-slate-600 mt-2">
-          Day 8 of 50 · Built in public
+        <Text className="mt-2 text-xs text-center text-faint">
+          Day 9 of 50 · Built in public
         </Text>
       </ScrollView>
     </SafeAreaView>

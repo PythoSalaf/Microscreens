@@ -3,6 +3,7 @@ import { Pressable, Text, View, useWindowDimensions } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { useAuth } from "../store/useAuth";
 import { useRouter } from "expo-router";
+import { useDarkScope } from "../hooks/useDarkScope";
 import Animated, {
   interpolateColor,
   useAnimatedScrollHandler,
@@ -21,6 +22,7 @@ export default function Onboarding() {
   const listRef = useRef<Animated.FlatList<(typeof slides)[number]>>(null);
   const [index, setIndex] = useState(0);
   const isLast = index === slides.length - 1;
+  const darkScope = useDarkScope();
 
   const inputRange = slides.map((_, i) => i * width);
   const colors = slides.map((s) => s.bg);
@@ -49,52 +51,54 @@ export default function Onboarding() {
   };
 
   return (
-    <Animated.View style={bg} className="flex-1">
-      <StatusBar style="light" />
-      <SafeAreaView className="flex-1">
-        <View className="items-end justify-center h-12 px-6">
-          {!isLast && (
-            <Pressable onPress={skip} hitSlop={12}>
-              <Text className="font-medium text-slate-400">Skip</Text>
+    <View style={darkScope} className="flex-1">
+      <Animated.View style={bg} className="flex-1">
+        <StatusBar style="light" />
+        <SafeAreaView className="flex-1">
+          <View className="items-end justify-center h-12 px-6">
+            {!isLast && (
+              <Pressable onPress={skip} hitSlop={12}>
+                <Text className="font-medium text-muted">Skip</Text>
+              </Pressable>
+            )}
+          </View>
+
+          <Animated.FlatList
+            ref={listRef}
+            data={slides}
+            keyExtractor={(s) => s.id}
+            renderItem={({ item, index: i }) => (
+              <Slide {...item} index={i} x={x} />
+            )}
+            horizontal
+            pagingEnabled
+            bounces={false}
+            showsHorizontalScrollIndicator={false}
+            onScroll={onScroll}
+            scrollEventThrottle={16}
+            getItemLayout={(_, i) => ({
+              length: width,
+              offset: width * i,
+              index: i,
+            })}
+            onMomentumScrollEnd={(e) =>
+              setIndex(Math.round(e.nativeEvent.contentOffset.x / width))
+            }
+          />
+
+          <View className="gap-6 px-8 pb-8">
+            <Pagination count={slides.length} x={x} width={width} />
+            <Pressable
+              onPress={next}
+              className="items-center justify-center bg-accent-500 rounded-full h-14 active:opacity-80"
+            >
+              <Text className="text-base font-semibold text-ink">
+                {isLast ? "Read the news" : "Next"}
+              </Text>
             </Pressable>
-          )}
-        </View>
-
-        <Animated.FlatList
-          ref={listRef}
-          data={slides}
-          keyExtractor={(s) => s.id}
-          renderItem={({ item, index: i }) => (
-            <Slide {...item} index={i} x={x} />
-          )}
-          horizontal
-          pagingEnabled
-          bounces={false}
-          showsHorizontalScrollIndicator={false}
-          onScroll={onScroll}
-          scrollEventThrottle={16}
-          getItemLayout={(_, i) => ({
-            length: width,
-            offset: width * i,
-            index: i,
-          })}
-          onMomentumScrollEnd={(e) =>
-            setIndex(Math.round(e.nativeEvent.contentOffset.x / width))
-          }
-        />
-
-        <View className="gap-6 px-8 pb-8">
-          <Pagination count={slides.length} x={x} width={width} />
-          <Pressable
-            onPress={next}
-            className="items-center justify-center bg-indigo-500 rounded-full h-14 active:opacity-80"
-          >
-            <Text className="text-base font-semibold text-white">
-              {isLast ? "Read the news" : "Next"}
-            </Text>
-          </Pressable>
-        </View>
-      </SafeAreaView>
-    </Animated.View>
+          </View>
+        </SafeAreaView>
+      </Animated.View>
+    </View>
   );
 }

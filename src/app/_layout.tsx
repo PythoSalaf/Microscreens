@@ -8,11 +8,45 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import BrandSplash from "../components/BrandSplash";
 import { DAY, persister, queryClient } from "../lib/queryClient";
 import { useAuth } from "../store/useAuth";
+import { SURFACES } from "../theme/palette";
+import ThemeProvider, { useTheme } from "../theme/ThemeProvider";
 
 SplashScreen.preventAutoHideAsync();
 
-export default function Layout() {
+function AppStack() {
   const token = useAuth((s) => s.token);
+  const { scheme } = useTheme();
+
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        animation: "fade",
+        contentStyle: { backgroundColor: SURFACES[scheme].app },
+      }}
+    >
+      <Stack.Screen name="index" />
+
+      <Stack.Protected guard={!token}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+
+      <Stack.Protected guard={!!token}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen
+          name="story/[id]"
+          options={{ animation: "slide_from_bottom", gestureEnabled: true }}
+        />
+        <Stack.Screen
+          name="settings"
+          options={{ animation: "slide_from_right" }}
+        />
+      </Stack.Protected>
+    </Stack>
+  );
+}
+
+export default function Layout() {
   const hydrated = useAuth((s) => s.hydrated);
   const [splashDone, setSplashDone] = useState(false);
 
@@ -23,43 +57,18 @@ export default function Layout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <PersistQueryClientProvider
-          client={queryClient}
-          persistOptions={{ persister, maxAge: DAY, buster: "v1" }}
-        >
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              animation: "fade",
-              contentStyle: { backgroundColor: "#020617" },
-            }}
+        <ThemeProvider>
+          <PersistQueryClientProvider
+            client={queryClient}
+            persistOptions={{ persister, maxAge: DAY, buster: "v1" }}
           >
-            <Stack.Screen name="index" />
+            <AppStack />
+          </PersistQueryClientProvider>
 
-            <Stack.Protected guard={!token}>
-              <Stack.Screen name="(auth)" />
-            </Stack.Protected>
-
-            <Stack.Protected guard={!!token}>
-              <Stack.Screen name="(tabs)" />
-              <Stack.Screen
-                name="story/[id]"
-                options={{
-                  animation: "slide_from_bottom",
-                  gestureEnabled: true,
-                }}
-              />
-              <Stack.Screen
-                name="settings"
-                options={{ animation: "slide_from_right" }}
-              />
-            </Stack.Protected>
-          </Stack>
-        </PersistQueryClientProvider>
-
-        {hydrated && !splashDone && (
-          <BrandSplash onDone={() => setSplashDone(true)} />
-        )}
+          {hydrated && !splashDone && (
+            <BrandSplash onDone={() => setSplashDone(true)} />
+          )}
+        </ThemeProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

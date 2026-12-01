@@ -34,14 +34,14 @@ export default function SegmentedControl<T extends string>({
 
   return (
     <View
-      className="flex-row bg-slate-950 border border-slate-800 rounded-full p-1"
+      className="flex-row bg-app border border-line rounded-full p-1"
       onLayout={(e) => {
         w.value = (e.nativeEvent.layout.width - 10) / options.length;
       }}
     >
       <Animated.View
         style={pill}
-        className="absolute top-1 bottom-1 left-1 rounded-full bg-indigo-500"
+        className="absolute top-1 bottom-1 left-1 rounded-full bg-accent-500"
       />
       {options.map((o) => (
         <Pressable
@@ -51,7 +51,7 @@ export default function SegmentedControl<T extends string>({
         >
           <Text
             className={`text-sm font-semibold ${
-              o.value === value ? "text-white" : "text-slate-400"
+              o.value === value ? "text-ink" : "text-muted"
             }`}
           >
             {o.label}

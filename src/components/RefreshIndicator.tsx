@@ -55,7 +55,7 @@ export default function RefreshIndicator({ pull, spin, threshold }: Props) {
       style={style}
       className="absolute top-4 self-center w-12 h-12 rounded-full bg-orange-500 items-center justify-center"
     >
-      <Text className="text-white text-xl font-bold">↓</Text>
+      <Text className="text-ink text-xl font-bold">↓</Text>
     </Animated.View>
   );
 }

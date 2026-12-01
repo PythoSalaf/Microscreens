@@ -1,13 +1,16 @@
 import { Tabs } from "expo-router";
-import TabBar from "@/components/TabBar";
+import TabBar from "../../components/TabBar";
+import { useThemeColors } from "../../hooks/useThemeColors";
 
 export default function TabsLayout() {
+  const c = useThemeColors();
+
   return (
     <Tabs
       tabBar={(props) => <TabBar {...props} />}
       screenOptions={{
         headerShown: false,
-        sceneStyle: { backgroundColor: "#020617" },
+        sceneStyle: { backgroundColor: c.app },
       }}
     >
       <Tabs.Screen name="feed" options={{ title: "Feed" }} />

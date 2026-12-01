@@ -19,7 +19,7 @@ export default function Dot({ index, x, width }: Props) {
   return (
     <Animated.View
       style={style}
-      className="h-2 mx-1 bg-indigo-500 rounded-full"
+      className="h-2 mx-1 bg-accent-500 rounded-full"
     />
   );
 }

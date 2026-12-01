@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "expo-router";
-import { StatusBar } from "expo-status-bar";
+import ThemedStatusBar from "../components/ThemedStatusBar";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import {
@@ -52,8 +52,8 @@ export default function Login() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-950">
-      <StatusBar style="light" />
+    <SafeAreaView className="flex-1 bg-app">
+      <ThemedStatusBar />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         className="flex-1"
@@ -69,11 +69,11 @@ export default function Login() {
           }}
         >
           <Animated.View entering={FadeInDown.springify().damping(14)}>
-            <View className="items-center justify-center mb-6 bg-indigo-500 w-14 h-14 rounded-2xl">
+            <View className="items-center justify-center mb-6 bg-accent-500 w-14 h-14 rounded-2xl">
               <Ionicons name="newspaper" size={26} color="#FFFFFF" />
             </View>
-            <Text className="text-4xl font-black text-white">Welcome back</Text>
-            <Text className="mt-2 mb-8 text-base text-slate-400">
+            <Text className="text-4xl font-black text-ink">Welcome back</Text>
+            <Text className="mt-2 mb-8 text-base text-muted">
               Sign in to read and save the top tech stories.
             </Text>
           </Animated.View>
@@ -131,10 +131,10 @@ export default function Login() {
 
             <Pressable
               onPress={fillDemo}
-              className="flex-row items-center self-start px-4 py-2 mb-6 border rounded-full bg-slate-900 border-slate-800 active:opacity-80"
+              className="flex-row items-center self-start px-4 py-2 mb-6 border rounded-full bg-card border-line active:opacity-80"
             >
               <Ionicons name="flash" size={14} color="#FB923C" />
-              <Text className="ml-2 text-xs text-slate-300">
+              <Text className="ml-2 text-xs text-body">
                 Tap to use demo account (emilys)
               </Text>
             </Pressable>
@@ -145,12 +145,12 @@ export default function Login() {
               onPress={handleSubmit(onValid, shake)}
             />
 
-            <Text className="mt-6 text-center text-slate-400">
+            <Text className="mt-6 text-center text-muted">
               New here?{" "}
               <Link
                 href="/signup"
                 replace
-                className="font-semibold text-indigo-300"
+                className="font-semibold text-accent-300"
               >
                 Create account
               </Link>

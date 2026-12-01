@@ -22,12 +22,12 @@ export default function AuthButton({ label, onPress, loading }: Props) {
     >
       <Animated.View
         style={style}
-        className="items-center justify-center bg-indigo-500 rounded-full h-14"
+        className="items-center justify-center bg-accent-500 rounded-full h-14"
       >
         {loading ? (
           <ActivityIndicator color="#FFFFFF" />
         ) : (
-          <Text className="text-base font-semibold text-white">{label}</Text>
+          <Text className="text-base font-semibold text-ink">{label}</Text>
         )}
       </Animated.View>
     </Pressable>

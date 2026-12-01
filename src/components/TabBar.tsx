@@ -10,6 +10,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHaptics } from "../hooks/useHaptics";
+import { useThemeColors } from "../hooks/useThemeColors";
 import { useSaved } from "../store/useSaved";
 
 const ICONS: Record<
@@ -53,7 +54,7 @@ function Badge() {
       style={style}
       className="absolute -top-2 -right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-orange-500 items-center justify-center"
     >
-      <Text className="text-[10px] font-bold text-white">
+      <Text className="text-[10px] font-bold text-ink">
         {count > 99 ? "99+" : count}
       </Text>
     </Animated.View>
@@ -69,6 +70,7 @@ function TabItem({
   focused: boolean;
   onPress: () => void;
 }) {
+  const c = useThemeColors();
   const icon = ICONS[name];
   const scale = useSharedValue(1);
 
@@ -84,7 +86,7 @@ function TabItem({
   const style = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
   }));
-  const color = focused ? "#A5B4FC" : "#64748B";
+  const color = focused ? c.accentText : c.faint;
 
   return (
     <Pressable onPress={onPress} className="items-center justify-center flex-1">
@@ -123,7 +125,7 @@ export default function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
   return (
     <View
       style={{ paddingBottom: Math.max(insets.bottom, 8) }}
-      className="px-4 pt-2 border-t bg-slate-900 border-slate-800"
+      className="px-4 pt-2 border-t bg-card border-line"
     >
       <View
         className="flex-row h-16"
@@ -135,7 +137,7 @@ export default function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
           style={indicator}
           className="absolute top-0 bottom-0 left-0"
         >
-          <View className="flex-1 mx-3 rounded-2xl bg-indigo-500/20" />
+          <View className="flex-1 mx-3 rounded-2xl bg-accent-500/20" />
         </Animated.View>
 
         {state.routes.map((route, i) => {

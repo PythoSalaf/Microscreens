@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { StatusBar } from "expo-status-bar";
+import ThemedStatusBar from "../components/ThemedStatusBar";
 import * as WebBrowser from "expo-web-browser";
 import { FlatList, Pressable, Text, View, Platform, Share } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -13,6 +13,7 @@ import StateView from "../components/StateView";
 import { useComments } from "../hooks/useComments";
 import { useHaptics } from "../hooks/useHaptics";
 import { Story } from "../types/story";
+import { useThemeColors } from "../hooks/useThemeColors";
 
 type Params = {
   id: string;
@@ -28,6 +29,7 @@ export default function StoryDetail() {
   const p = useLocalSearchParams<Params>();
   const router = useRouter();
   const { tap } = useHaptics();
+  const c = useThemeColors();
 
   const story: Story = {
     id: String(p.id),
@@ -58,22 +60,22 @@ export default function StoryDetail() {
       <Animated.View entering={FadeInDown.springify().damping(14)}>
         <View className="rounded-[32px] overflow-hidden mb-4">
           <LinearGradient
-            colors={["#6366F1", "#8B5CF6", "#EC4899"]}
+            colors={c.gradient}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={{ padding: 24 }}
           >
             <View className="self-start bg-white/20 rounded-full px-3 py-1.5">
-              <Text className="text-xs font-bold text-white">
+              <Text className="text-xs font-bold text-ink">
                 {story.domain}
               </Text>
             </View>
-            <Text className="text-2xl font-extrabold text-white leading-8 mt-4">
+            <Text className="text-2xl font-extrabold text-ink leading-8 mt-4">
               {story.title}
             </Text>
             <View className="flex-row items-center mt-5 gap-3">
               <View className="bg-white rounded-full px-3 py-1.5">
-                <Text className="text-xs font-bold text-indigo-600">
+                <Text className="text-xs font-bold text-accent-600">
                   ▲ {story.points}
                 </Text>
               </View>
@@ -88,13 +90,13 @@ export default function StoryDetail() {
 
       <Pressable
         onPress={() => WebBrowser.openBrowserAsync(story.url)}
-        className="h-14 rounded-full bg-indigo-500 flex-row items-center justify-center gap-2 active:opacity-80"
+        className="h-14 rounded-full bg-accent-500 flex-row items-center justify-center gap-2 active:opacity-80"
       >
-        <Text className="text-white font-semibold text-base">Open article</Text>
+        <Text className="text-ink font-semibold text-base">Open article</Text>
         <Ionicons name="open-outline" size={18} color="#FFFFFF" />
       </Pressable>
 
-      <Text className="text-xl font-bold text-white mt-8 mb-4">
+      <Text className="text-xl font-bold text-ink mt-8 mb-4">
         Top comments
       </Text>
     </View>
@@ -128,24 +130,24 @@ export default function StoryDetail() {
     );
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-950">
-      <StatusBar style="light" />
+    <SafeAreaView className="flex-1 bg-app">
+      <ThemedStatusBar />
 
       <View className="flex-row items-center justify-between px-6 pt-2 pb-4">
         <Pressable
           onPress={() => router.back()}
-          className="w-11 h-11 rounded-full bg-slate-900 border border-slate-800 items-center justify-center active:opacity-80"
+          className="w-11 h-11 rounded-full bg-card border border-line items-center justify-center active:opacity-80"
         >
           <Ionicons name="chevron-down" size={22} color="#E2E8F0" />
         </Pressable>
         <View className="flex-row items-center gap-3">
           <Pressable
             onPress={onShare}
-            className="w-11 h-11 rounded-full bg-slate-900 border border-slate-800 items-center justify-center active:opacity-80"
+            className="w-11 h-11 rounded-full bg-card border border-line items-center justify-center active:opacity-80"
           >
             <Ionicons name="share-outline" size={22} color="#E2E8F0" />
           </Pressable>
-          <View className="w-11 h-11 rounded-full bg-slate-900 border border-slate-800 items-center justify-center">
+          <View className="w-11 h-11 rounded-full bg-card border border-line items-center justify-center">
             <BookmarkButton story={story} className="p-0" />
           </View>
         </View>

@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "expo-router";
-import { StatusBar } from "expo-status-bar";
+import ThemedStatusBar from "../components/ThemedStatusBar";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import {
@@ -51,8 +51,8 @@ export default function Signup() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-950">
-      <StatusBar style="light" />
+    <SafeAreaView className="flex-1 bg-app">
+      <ThemedStatusBar />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         className="flex-1"
@@ -68,13 +68,13 @@ export default function Signup() {
           }}
         >
           <Animated.View entering={FadeInDown.springify().damping(14)}>
-            <View className="items-center justify-center mb-6 bg-indigo-500 w-14 h-14 rounded-2xl">
+            <View className="items-center justify-center mb-6 bg-accent-500 w-14 h-14 rounded-2xl">
               <Ionicons name="person-add" size={24} color="#FFFFFF" />
             </View>
-            <Text className="text-4xl font-black text-white">
+            <Text className="text-4xl font-black text-ink">
               Create account
             </Text>
-            <Text className="mt-2 mb-8 text-base text-slate-400">
+            <Text className="mt-2 mb-8 text-base text-muted">
               Save stories and pick up where you left off.
             </Text>
           </Animated.View>
@@ -176,12 +176,12 @@ export default function Signup() {
               />
             </View>
 
-            <Text className="mt-6 text-center text-slate-400">
+            <Text className="mt-6 text-center text-muted">
               Already have an account?{" "}
               <Link
                 href="/login"
                 replace
-                className="font-semibold text-indigo-300"
+                className="font-semibold text-accent-300"
               >
                 Sign in
               </Link>

@@ -4,8 +4,8 @@ import { useEffect } from "react";
 import { Text, View } from "react-native";
 import Animated, {
   Easing,
-  FadeInDown,
   Extrapolation,
+  FadeInDown,
   interpolate,
   runOnJS,
   useAnimatedStyle,
@@ -14,10 +14,12 @@ import Animated, {
   withSpring,
   withTiming,
 } from "react-native-reanimated";
+import { useDarkScope } from "../hooks/useDarkScope";
 
 type Props = { onDone: () => void };
 
 export default function BrandSplash({ onDone }: Props) {
+  const darkScope = useDarkScope();
   const logo = useSharedValue(0);
   const ring = useSharedValue(0);
   const out = useSharedValue(1);
@@ -56,37 +58,43 @@ export default function BrandSplash({ onDone }: Props) {
   }));
 
   return (
-    <Animated.View
-      style={container}
-      className="absolute inset-0 z-50 bg-slate-950 items-center justify-center"
-    >
-      <View className="items-center justify-center">
-        <Animated.View
-          style={ringStyle}
-          className="absolute w-28 h-28 rounded-[32px] bg-indigo-500"
-        />
-        <Animated.View
-          style={logoStyle}
-          className="w-28 h-28 rounded-[32px] overflow-hidden"
-        >
-          <LinearGradient
-            colors={["#4F46E5", "#8B5CF6"]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={{ flex: 1, alignItems: "center", justifyContent: "center" }}
-          >
-            <Ionicons name="newspaper" size={52} color="#FFFFFF" />
-          </LinearGradient>
-        </Animated.View>
-      </View>
-
+    <View style={darkScope} className="absolute inset-0 z-50">
       <Animated.View
-        entering={FadeInDown.delay(500).springify().damping(14)}
-        className="items-center mt-8"
+        style={container}
+        className="items-center justify-center flex-1 bg-app"
       >
-        <Text className="text-3xl font-black text-white">Microscreens</Text>
-        <Text className="text-sm text-slate-400 mt-2">50 days. 50 builds.</Text>
+        <View className="items-center justify-center">
+          <Animated.View
+            style={ringStyle}
+            className="absolute w-28 h-28 rounded-[32px] bg-accent-500"
+          />
+          <Animated.View
+            style={logoStyle}
+            className="w-28 h-28 rounded-[32px] overflow-hidden"
+          >
+            <LinearGradient
+              colors={["#4F46E5", "#8B5CF6"]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={{
+                flex: 1,
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Ionicons name="newspaper" size={52} color="#FFFFFF" />
+            </LinearGradient>
+          </Animated.View>
+        </View>
+
+        <Animated.View
+          entering={FadeInDown.delay(500).springify().damping(14)}
+          className="items-center mt-8"
+        >
+          <Text className="text-3xl font-black text-ink">Microscreens</Text>
+          <Text className="mt-2 text-sm text-muted">50 days. 50 builds.</Text>
+        </Animated.View>
       </Animated.View>
-    </Animated.View>
+    </View>
   );
 }

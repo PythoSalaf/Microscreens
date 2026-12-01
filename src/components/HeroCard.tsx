@@ -1,6 +1,7 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, Text, View } from "react-native";
 import { useOpenStory } from "../hooks/useOpenStory";
+import { useThemeColors } from "../hooks/useThemeColors";
 import Animated, {
   FadeInDown,
   useAnimatedStyle,
@@ -14,6 +15,7 @@ export default function HeroCard({ story }: { story: Story }) {
   const open = useOpenStory();
   const { title, url, domain, points, comments } = story;
   const scale = useSharedValue(1);
+  const c = useThemeColors();
   const press = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
   }));
@@ -31,7 +33,7 @@ export default function HeroCard({ story }: { story: Story }) {
         >
           <View className="rounded-[32px] overflow-hidden">
             <LinearGradient
-              colors={["#6366F1", "#8B5CF6", "#EC4899"]}
+              colors={c.gradient}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={{
@@ -45,7 +47,7 @@ export default function HeroCard({ story }: { story: Story }) {
 
               <View className="flex-row items-center justify-between">
                 <View className="bg-white/20 rounded-full px-3 py-1.5">
-                  <Text className="text-xs font-bold text-white tracking-widest">
+                  <Text className="text-xs font-bold text-ink tracking-widest">
                     🔥 #1 TRENDING
                   </Text>
                 </View>
@@ -53,7 +55,7 @@ export default function HeroCard({ story }: { story: Story }) {
               </View>
 
               <Text
-                className="text-3xl font-extrabold text-white leading-9 mt-6"
+                className="text-3xl font-extrabold text-ink leading-9 mt-6"
                 numberOfLines={4}
               >
                 {title}
@@ -61,7 +63,7 @@ export default function HeroCard({ story }: { story: Story }) {
 
               <View className="flex-row items-center mt-6 gap-3">
                 <View className="bg-white rounded-full px-3 py-1.5">
-                  <Text className="text-xs font-bold text-indigo-600">
+                  <Text className="text-xs font-bold text-accent-600">
                     ▲ {points}
                   </Text>
                 </View>

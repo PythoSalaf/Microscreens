@@ -1,13 +1,14 @@
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import { StatusBar } from "expo-status-bar";
+import ThemedStatusBar from "../components/ThemedStatusBar";
 import { Alert, Pressable, Text, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ProfileRow from "../components/ProfileRow";
 import { useAuth } from "../store/useAuth";
 import { useSaved } from "../store/useSaved";
+import { useThemeColors } from "../hooks/useThemeColors";
 
 export default function Profile() {
   const user = useAuth((s) => s.user);
@@ -15,6 +16,7 @@ export default function Profile() {
   const savedCount = useSaved((s) => s.saved.length);
   const router = useRouter();
   const replayOnboarding = useAuth((s) => s.replayOnboarding);
+  const c = useThemeColors();
 
   if (!user) return null;
 
@@ -34,19 +36,19 @@ export default function Profile() {
   };
 
   return (
-    <SafeAreaView edges={["top"]} className="flex-1 bg-slate-950">
-      <StatusBar style="light" />
+    <SafeAreaView edges={["top"]} className="flex-1 bg-app">
+      <ThemedStatusBar />
 
       <View className="px-6 pt-4 pb-6 flex-row items-end justify-between">
         <View>
-          <Text className="text-xs font-semibold tracking-widest text-indigo-300">
+          <Text className="text-xs font-semibold tracking-widest text-accent-300">
             YOUR ACCOUNT
           </Text>
-          <Text className="text-4xl font-black text-white mt-1">Profile</Text>
+          <Text className="text-4xl font-black text-ink mt-1">Profile</Text>
         </View>
         <Pressable
           onPress={() => router.push("/settings")}
-          className="w-11 h-11 rounded-full bg-slate-900 border border-slate-800 items-center justify-center active:opacity-80"
+          className="w-11 h-11 rounded-full bg-card border border-line items-center justify-center active:opacity-80"
         >
           <Ionicons name="settings-outline" size={22} color="#E2E8F0" />
         </Pressable>
@@ -59,7 +61,7 @@ export default function Profile() {
         >
           <View className="w-24 h-24 overflow-hidden rounded-full">
             <LinearGradient
-              colors={["#6366F1", "#8B5CF6", "#EC4899"]}
+              colors={c.gradient}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={{
@@ -68,16 +70,16 @@ export default function Profile() {
                 justifyContent: "center",
               }}
             >
-              <Text className="text-3xl font-black text-white">{initials}</Text>
+              <Text className="text-3xl font-black text-ink">{initials}</Text>
             </LinearGradient>
           </View>
-          <Text className="mt-4 text-2xl font-bold text-white">{fullName}</Text>
-          <Text className="mt-1 text-slate-400">@{user.username}</Text>
+          <Text className="mt-4 text-2xl font-bold text-ink">{fullName}</Text>
+          <Text className="mt-1 text-muted">@{user.username}</Text>
         </Animated.View>
 
         <Animated.View
           entering={FadeInDown.delay(120).springify().damping(14)}
-          className="overflow-hidden border bg-slate-900 border-slate-800 rounded-3xl"
+          className="overflow-hidden border bg-card border-line rounded-3xl"
         >
           <ProfileRow
             icon="person-outline"
@@ -98,10 +100,10 @@ export default function Profile() {
             replayOnboarding();
             router.replace("/");
           }}
-          className="flex-row items-center justify-center gap-2 mt-8 border rounded-full h-14 border-slate-800 bg-slate-900 active:opacity-80"
+          className="flex-row items-center justify-center gap-2 mt-8 border rounded-full h-14 border-line bg-card active:opacity-80"
         >
-          <Ionicons name="refresh-outline" size={20} color="#A5B4FC" />
-          <Text className="text-base font-semibold text-indigo-300">
+          <Ionicons name="refresh-outline" size={20} color={c.accentText} />
+          <Text className="text-base font-semibold text-accent-300">
             Replay onboarding
           </Text>
         </Pressable>

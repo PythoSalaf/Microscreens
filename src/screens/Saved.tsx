@@ -1,5 +1,5 @@
 import { Text, View } from "react-native";
-import { StatusBar } from "expo-status-bar";
+import ThemedStatusBar from "../components/ThemedStatusBar";
 import Animated, { LinearTransition } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import StateView from "../components/StateView";
@@ -12,16 +12,16 @@ export default function Saved() {
   const remove = useSaved((s) => s.remove);
 
   return (
-    <SafeAreaView edges={["top"]} className="flex-1 bg-slate-950">
-      <StatusBar style="light" />
+    <SafeAreaView edges={["top"]} className="flex-1 bg-app">
+      <ThemedStatusBar />
 
       <View className="px-6 pt-4 pb-4">
-        <Text className="text-xs font-semibold tracking-widest text-indigo-300">
+        <Text className="text-xs font-semibold tracking-widest text-accent-300">
           YOUR READING LIST
         </Text>
-        <Text className="text-4xl font-black text-white mt-1">Saved</Text>
+        <Text className="text-4xl font-black text-ink mt-1">Saved</Text>
         {saved.length > 0 && (
-          <Text className="text-slate-400 mt-1">Swipe left to remove</Text>
+          <Text className="text-muted mt-1">Swipe left to remove</Text>
         )}
       </View>
 

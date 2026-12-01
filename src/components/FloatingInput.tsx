@@ -1,6 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import { Pressable, TextInput, TextInputProps, View } from "react-native";
+import { useThemeColors } from "../hooks/useThemeColors";
 import Animated, {
   FadeIn,
   interpolate,
@@ -30,6 +31,7 @@ export default function FloatingInput({
   const [hidden, setHidden] = useState(!!secure);
   const p = useSharedValue(value ? 1 : 0);
   const active = focused || !!value;
+  const c = useThemeColors();
 
   useEffect(() => {
     p.value = withTiming(active ? 1 : 0, { duration: 160 });
@@ -43,18 +45,18 @@ export default function FloatingInput({
   const border = error
     ? "border-red-500"
     : focused
-      ? "border-indigo-500"
-      : "border-slate-800";
+      ? "border-accent-500"
+      : "border-line";
 
   const labelColor = error
     ? "text-red-400"
     : focused
-      ? "text-indigo-300"
-      : "text-slate-500";
+      ? "text-accent-300"
+      : "text-faint";
 
   return (
     <View className="mb-4">
-      <View className={`relative bg-slate-900 border rounded-2xl ${border}`}>
+      <View className={`relative bg-card border rounded-2xl ${border}`}>
         <Animated.Text
           pointerEvents="none"
           style={labelStyle}
@@ -72,8 +74,8 @@ export default function FloatingInput({
           }}
           secureTextEntry={hidden}
           autoCorrect={false}
-          selectionColor="#818CF8"
-          className="h-16 px-4 pt-5 text-base text-white"
+          selectionColor={c.accentText}
+          className="h-16 px-4 pt-5 text-base text-ink"
           {...rest}
         />
 

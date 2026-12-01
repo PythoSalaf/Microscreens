@@ -59,7 +59,7 @@ export default function SwipeRow({ children, onRemove }: Props) {
         style={hint}
         className="absolute top-0 bottom-3 left-0 right-0 rounded-3xl bg-red-500/90 items-end justify-center pr-8"
       >
-        <Text className="text-white font-bold">Remove</Text>
+        <Text className="text-ink font-bold">Remove</Text>
       </Animated.View>
       <GestureDetector gesture={pan}>
         <Animated.View style={row}>{children}</Animated.View>

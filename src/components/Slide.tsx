@@ -62,19 +62,19 @@ export default function Slide({ image, title, body, index, x }: Props) {
       <View className="items-center justify-center mb-12">
         <Animated.View
           style={glow}
-          className="absolute w-80 h-80 rounded-full bg-indigo-500/20"
+          className="absolute w-80 h-80 rounded-full bg-accent-500/20"
         />
         <Animated.View
           style={glow}
-          className="absolute w-56 h-56 rounded-full bg-indigo-400/10"
+          className="absolute w-56 h-56 rounded-full bg-accent-400/10"
         />
         <FloatingImage source={image} index={index} x={x} />
       </View>
       <Animated.View style={text} className="items-center">
-        <Text className="text-4xl font-extrabold text-white text-center">
+        <Text className="text-4xl font-extrabold text-ink text-center">
           {title}
         </Text>
-        <Text className="text-base text-slate-400 text-center mt-3 leading-6">
+        <Text className="text-base text-muted text-center mt-3 leading-6">
           {body}
         </Text>
       </Animated.View>

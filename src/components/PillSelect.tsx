@@ -23,12 +23,12 @@ export default function PillSelect<T extends string>({
             onPress={() => onChange(o.value)}
             className={`px-4 py-2 rounded-full border ${
               on
-                ? "bg-indigo-500 border-indigo-500"
-                : "bg-slate-950 border-slate-800"
+                ? "bg-accent-500 border-accent-500"
+                : "bg-app border-line"
             }`}
           >
             <Text
-              className={`text-sm font-semibold ${on ? "text-white" : "text-slate-400"}`}
+              className={`text-sm font-semibold ${on ? "text-ink" : "text-muted"}`}
             >
               {o.label}
             </Text>

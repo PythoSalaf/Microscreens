@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { onlineManager } from "@tanstack/react-query";
-import { StatusBar } from "expo-status-bar";
+import ThemedStatusBar from "../components/ThemedStatusBar";
 import { useState, useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
@@ -144,21 +144,21 @@ export default function Feed() {
   const showHero = topic.id === "top" && !debounced.trim();
 
   return (
-    <SafeAreaView edges={["top"]} className="flex-1 bg-slate-950">
-      <StatusBar style="light" />
+    <SafeAreaView edges={["top"]} className="flex-1 bg-app">
+      <ThemedStatusBar />
 
       <View className="flex-row items-end justify-between px-6 pt-4 pb-3">
         <View>
-          <Text className="text-xs font-semibold tracking-widest text-indigo-300">
+          <Text className="text-xs font-semibold tracking-widest text-accent-300">
             {today}
           </Text>
-          <Text className="mt-1 text-4xl font-black text-white">Tech News</Text>
+          <Text className="mt-1 text-4xl font-black text-ink">Tech News</Text>
         </View>
         <View className="flex-row items-center gap-2">
           <LiveDot />
           <Pressable
             onPress={toggleSearch}
-            className="items-center justify-center w-10 h-10 border rounded-full bg-slate-900 border-slate-800 active:opacity-80"
+            className="items-center justify-center w-10 h-10 border rounded-full bg-card border-line active:opacity-80"
           >
             <Ionicons
               name={searchOpen ? "close" : "search"}

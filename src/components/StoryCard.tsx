@@ -38,20 +38,20 @@ export default function StoryCard({ story, index, showRank = true }: Props) {
             prefetch(story.id);
           }}
           onPressOut={() => (scale.value = withSpring(1))}
-          className={`flex-row items-center bg-slate-900 border border-slate-800 rounded-3xl ${
+          className={`flex-row items-center bg-card border border-line rounded-3xl ${
             compact ? "px-3 py-3 min-h-[72px]" : "px-4 py-5 min-h-[104px]"
           }`}
         >
           {showRank && (
             <Text
-              className={`font-black text-slate-700 ${compact ? "text-2xl w-10" : "text-4xl w-14"}`}
+              className={`font-black text-ghost ${compact ? "text-2xl w-10" : "text-4xl w-14"}`}
             >
               {String(index + 1).padStart(2, "0")}
             </Text>
           )}
           <View className="flex-1 justify-center">
             <Text
-              className={`font-semibold text-white ${
+              className={`font-semibold text-ink ${
                 compact ? "text-sm leading-5" : "text-base leading-6"
               }`}
               numberOfLines={2}
@@ -67,9 +67,9 @@ export default function StoryCard({ story, index, showRank = true }: Props) {
                   ▲ {points}
                 </Text>
               </View>
-              <Text className="text-xs text-slate-400">💬 {comments}</Text>
+              <Text className="text-xs text-muted">💬 {comments}</Text>
               <Text
-                className="text-xs text-indigo-300 flex-1"
+                className="text-xs text-accent-300 flex-1"
                 numberOfLines={1}
               >
                 {domain}
