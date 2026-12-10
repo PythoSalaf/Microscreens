@@ -39,16 +39,23 @@ export default function Profile() {
     <SafeAreaView edges={["top"]} className="flex-1 bg-app">
       <ThemedStatusBar />
 
-      <View className="px-6 pt-4 pb-6 flex-row items-end justify-between">
+      <View className="flex-row items-end justify-between px-6 pt-4 pb-6">
         <View>
           <Text className="text-xs font-semibold tracking-widest text-accent-300">
             YOUR ACCOUNT
           </Text>
-          <Text className="text-4xl font-black text-ink mt-1">Profile</Text>
+          <Text
+            accessibilityRole="header"
+            className="mt-1 text-4xl font-black text-ink"
+          >
+            Profile
+          </Text>
         </View>
         <Pressable
           onPress={() => router.push("/settings")}
-          className="w-11 h-11 rounded-full bg-card border border-line items-center justify-center active:opacity-80"
+          accessibilityRole="button"
+          accessibilityLabel="Settings"
+          className="items-center justify-center border rounded-full w-11 h-11 bg-card border-line active:opacity-80"
         >
           <Ionicons name="settings-outline" size={22} color="#E2E8F0" />
         </Pressable>

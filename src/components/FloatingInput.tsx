@@ -67,6 +67,7 @@ export default function FloatingInput({
 
         <TextInput
           value={value}
+          accessibilityLabel={label}
           onFocus={() => setFocused(true)}
           onBlur={(e) => {
             setFocused(false);

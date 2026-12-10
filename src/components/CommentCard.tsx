@@ -1,7 +1,9 @@
 import { Text, View } from "react-native";
-import Animated, { FadeInDown } from "react-native-reanimated";
+import Animated from "react-native-reanimated";
+import { useEntering } from "../hooks/useMotion";
 import { TEXT_CLASSES, useSettings } from "../store/useSettings";
 import { Comment } from "../types/comment";
+import { commentLabel } from "../utils/a11y";
 
 const COLORS = [
   "bg-accent-500",
@@ -16,24 +18,25 @@ type Props = { comment: Comment; index: number };
 export default function CommentCard({ comment, index }: Props) {
   const textSize = useSettings((s) => s.textSize);
   const color = COLORS[comment.author.charCodeAt(0) % COLORS.length];
+  const entering = useEntering(Math.min(index, 8) * 60);
 
   return (
     <Animated.View
-      entering={FadeInDown.delay(Math.min(index, 8) * 60)
-        .springify()
-        .damping(15)}
-      className="bg-card border border-line rounded-2xl p-4 mb-3"
+      entering={entering}
+      accessible
+      accessibilityLabel={commentLabel(comment)}
+      className="p-4 mb-3 border bg-card border-line rounded-2xl"
     >
       <View className="flex-row items-center mb-3">
         <View
           className={`w-8 h-8 rounded-full items-center justify-center ${color}`}
         >
-          <Text className="text-ink font-bold text-sm">
+          <Text className="text-sm font-bold text-white">
             {comment.author.charAt(0).toUpperCase()}
           </Text>
         </View>
         <Text
-          className="text-sm font-semibold text-body ml-3 flex-1"
+          className="flex-1 ml-3 text-sm font-semibold text-body"
           numberOfLines={1}
         >
           {comment.author}
@@ -42,10 +45,7 @@ export default function CommentCard({ comment, index }: Props) {
           <Text className="text-xs text-faint">↳ {comment.replies}</Text>
         )}
       </View>
-      <Text
-        className={`text-body ${TEXT_CLASSES[textSize]}`}
-        numberOfLines={8}
-      >
+      <Text className={`text-body ${TEXT_CLASSES[textSize]}`} numberOfLines={8}>
         {comment.text}
       </Text>
     </Animated.View>

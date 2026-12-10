@@ -20,7 +20,11 @@ export default function LiveDot() {
   }));
 
   return (
-    <View className="flex-row items-center bg-card border border-line rounded-full px-3 py-1.5">
+    <View
+      accessible
+      accessibilityLabel="Live feed"
+      className="flex-row items-center bg-card border border-line rounded-full px-3 py-1.5"
+    >
       <View className="w-2.5 h-2.5 items-center justify-center mr-2">
         <Animated.View
           style={ring}

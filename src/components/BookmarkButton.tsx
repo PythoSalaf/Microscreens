@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { Pressable } from "react-native";
+import { AccessibilityInfo, Pressable } from "react-native";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -10,6 +10,7 @@ import Animated, {
 import { useHaptics } from "../hooks/useHaptics";
 import { useSaved } from "../store/useSaved";
 import { Story } from "../types/story";
+import { bookmarkLabel } from "../utils/a11y";
 
 type Props = { story: Story; light?: boolean; className?: string };
 
@@ -31,10 +32,19 @@ export default function BookmarkButton({ story, light, className }: Props) {
     if (isSaved) tap();
     else success();
     toggle(story);
+    AccessibilityInfo.announceForAccessibility(
+      isSaved ? "Removed from saved" : "Saved",
+    );
   };
 
   return (
-    <Pressable onPress={onPress} hitSlop={12} className={className ?? "pl-3"}>
+    <Pressable
+      onPress={onPress}
+      hitSlop={8}
+      accessibilityRole="button"
+      accessibilityLabel={bookmarkLabel(isSaved)}
+      className={className ?? "p-2.5"}
+    >
       <Animated.View style={style}>
         <Ionicons
           name={isSaved ? "bookmark" : "bookmark-outline"}

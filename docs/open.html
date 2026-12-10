@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open in Microscreens</title>
+    <meta
+      name="description"
+      content="Open this story in the Microscreens app."
+    />
+    <style>
+      :root {
+        color-scheme: dark light;
+        --bg: #020617;
+        --card: #0f172a;
+        --line: #1e293b;
+        --ink: #ffffff;
+        --muted: #94a3b8;
+        --accent: #6366f1;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f8fafc;
+          --card: #ffffff;
+          --line: #e2e8f0;
+          --ink: #0f172a;
+          --muted: #475569;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 28px;
+      }
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        font-size: 26px;
+        background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+        margin-bottom: 20px;
+      }
+      .kicker {
+        margin: 0 0 8px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        color: var(--muted);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        line-height: 1.3;
+      }
+      .meta {
+        margin: 0 0 24px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        margin-top: 12px;
+        padding: 0 20px;
+        border-radius: 999px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .secondary {
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+      .ghost {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .note {
+        margin: 20px 0 0;
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="logo" aria-hidden="true">📰</div>
+      <p class="kicker">MICROSCREENS</p>
+      <h1 id="title">Loading story…</h1>
+      <p id="meta" class="meta"></p>
+
+      <a id="open" class="btn primary" href="#">Open in the app</a>
+      <a id="article" class="btn secondary" href="#" hidden
+        >Read the original article</a
+      >
+      <a
+        class="btn ghost"
+        href="https://github.com/PythoSalaf/Microscreens#download"
+        >Get the Android app</a
+      >
+
+      <p class="note">
+        The app opens if it is installed on this phone. Otherwise, get the
+        Android app above, or read the original article.
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        var APP_SCHEME = "microscreens";
+        var PACKAGE = "com.pythosalaf.microscreens";
+
+        var params = new URLSearchParams(window.location.search);
+        var id = params.get("id") || "";
+        var title = document.getElementById("title");
+        var meta = document.getElementById("meta");
+        var openBtn = document.getElementById("open");
+        var article = document.getElementById("article");
+
+        if (!/^\d{1,12}$/.test(id)) {
+          title.textContent = "This link is missing a story";
+          openBtn.hidden = true;
+          return;
+        }
+
+        var isAndroid = /android/i.test(navigator.userAgent);
+        var schemeUrl = APP_SCHEME + "://story/" + id;
+        var intentUrl =
+          "intent://story/" +
+          id +
+          "#Intent;scheme=" +
+          APP_SCHEME +
+          ";package=" +
+          PACKAGE +
+          ";end";
+
+        openBtn.href = isAndroid ? intentUrl : schemeUrl;
+
+        // On Android, try the app straight away. If it is not installed, the page just stays here.
+        if (isAndroid) {
+          setTimeout(function () {
+            window.location.href = intentUrl;
+          }, 400);
+        }
+
+        fetch("https://hn.algolia.com/api/v1/items/" + id)
+          .then(function (res) {
+            if (!res.ok) throw new Error("not found");
+            return res.json();
+          })
+          .then(function (story) {
+            title.textContent = story.title || "Story " + id;
+            var parts = [];
+            if (typeof story.points === "number")
+              parts.push(story.points + " points");
+            if (story.author) parts.push("by " + story.author);
+            meta.textContent = parts.join(" · ");
+            if (story.url) {
+              article.href = story.url;
+              article.hidden = false;
+            }
+          })
+          .catch(function () {
+            title.textContent = "Story " + id;
+          });
+      })();
+    </script>
+  </body>
+</html>

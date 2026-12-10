@@ -10,6 +10,9 @@ beforeEach(() => {
     density: "comfortable",
     textSize: "medium",
     haptics: true,
+    themeMode: "dark",
+    accent: "indigo",
+    reduceMotion: false,
   });
 });
 

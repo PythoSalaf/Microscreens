@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHaptics } from "../hooks/useHaptics";
 import { useThemeColors } from "../hooks/useThemeColors";
 import { useSaved } from "../store/useSaved";
+import { tabLabel } from "../utils/a11y";
 
 const ICONS: Record<
   string,
@@ -54,7 +55,10 @@ function Badge() {
       style={style}
       className="absolute -top-2 -right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-orange-500 items-center justify-center"
     >
-      <Text className="text-[10px] font-bold text-ink">
+      <Text
+        maxFontSizeMultiplier={1.2}
+        className="text-[10px] font-bold text-white"
+      >
         {count > 99 ? "99+" : count}
       </Text>
     </Animated.View>
@@ -63,15 +67,20 @@ function Badge() {
 
 function TabItem({
   name,
+  index,
+  count,
   focused,
   onPress,
 }: {
   name: string;
+  index: number;
+  count: number;
   focused: boolean;
   onPress: () => void;
 }) {
   const c = useThemeColors();
   const icon = ICONS[name];
+  const savedCount = useSaved((s) => s.saved.length);
   const scale = useSharedValue(1);
 
   useEffect(() => {
@@ -89,7 +98,18 @@ function TabItem({
   const color = focused ? c.accentText : c.faint;
 
   return (
-    <Pressable onPress={onPress} className="items-center justify-center flex-1">
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: focused }}
+      accessibilityLabel={tabLabel(
+        icon.label,
+        index,
+        count,
+        name === "saved" ? savedCount : 0,
+      )}
+      className="items-center justify-center flex-1"
+    >
       <Animated.View style={style} className="items-center">
         <View>
           <Ionicons
@@ -99,7 +119,11 @@ function TabItem({
           />
           {name === "saved" && <Badge />}
         </View>
-        <Text style={{ color }} className="mt-1 text-xs font-semibold">
+        <Text
+          maxFontSizeMultiplier={1.3}
+          style={{ color }}
+          className="mt-1 text-xs font-semibold"
+        >
           {icon.label}
         </Text>
       </Animated.View>
@@ -124,11 +148,12 @@ export default function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
 
   return (
     <View
+      accessibilityRole="tablist"
       style={{ paddingBottom: Math.max(insets.bottom, 8) }}
       className="px-4 pt-2 border-t bg-card border-line"
     >
       <View
-        className="flex-row h-16"
+        className="flex-row min-h-[64px]"
         onLayout={(e) => {
           tabW.value = e.nativeEvent.layout.width / state.routes.length;
         }}
@@ -157,6 +182,8 @@ export default function TabBar({ state, emitter, navigateToTab }: TabBarProps) {
             <TabItem
               key={route.key}
               name={route.name}
+              index={i}
+              count={state.routes.length}
               focused={focused}
               onPress={onPress}
             />

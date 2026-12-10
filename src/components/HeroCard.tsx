@@ -1,83 +1,95 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, Text, View } from "react-native";
-import { useOpenStory } from "../hooks/useOpenStory";
-import { useThemeColors } from "../hooks/useThemeColors";
 import Animated, {
-  FadeInDown,
   useAnimatedStyle,
   useSharedValue,
   withSpring,
 } from "react-native-reanimated";
+import { useEntering } from "../hooks/useMotion";
+import { useOpenStory } from "../hooks/useOpenStory";
+import { usePrefetchComments } from "../hooks/usePrefetchComments";
+import { useThemeColors } from "../hooks/useThemeColors";
 import { Story } from "../types/story";
+import { storyLabel } from "../utils/a11y";
 import BookmarkButton from "./BookmarkButton";
 
 export default function HeroCard({ story }: { story: Story }) {
-  const open = useOpenStory();
-  const { title, url, domain, points, comments } = story;
-  const scale = useSharedValue(1);
+  const { title, domain, points, comments } = story;
   const c = useThemeColors();
+  const open = useOpenStory();
+  const prefetch = usePrefetchComments();
+  const entering = useEntering();
+  const scale = useSharedValue(1);
   const press = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
   }));
 
   return (
-    <Animated.View
-      entering={FadeInDown.springify().damping(14)}
-      className="mb-5"
-    >
+    <Animated.View entering={entering} className="mb-5">
       <Animated.View style={press}>
-        <Pressable
-          onPress={() => open(story)}
-          onPressIn={() => (scale.value = withSpring(0.97))}
-          onPressOut={() => (scale.value = withSpring(1))}
-        >
-          <View className="rounded-[32px] overflow-hidden">
-            <LinearGradient
-              colors={c.gradient}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={{
-                padding: 24,
-                minHeight: 260,
-                justifyContent: "space-between",
-              }}
-            >
-              <View className="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-white/10" />
-              <View className="absolute -bottom-12 -left-8 w-36 h-36 rounded-full bg-white/10" />
-
-              <View className="flex-row items-center justify-between">
-                <View className="bg-white/20 rounded-full px-3 py-1.5">
-                  <Text className="text-xs font-bold text-ink tracking-widest">
-                    🔥 #1 TRENDING
-                  </Text>
-                </View>
-                <BookmarkButton story={story} light />
-              </View>
-
-              <Text
-                className="text-3xl font-extrabold text-ink leading-9 mt-6"
-                numberOfLines={4}
+        <View>
+          <Pressable
+            onPress={() => open(story)}
+            onPressIn={() => {
+              scale.value = withSpring(0.97);
+              prefetch(story.id);
+            }}
+            onPressOut={() => (scale.value = withSpring(1))}
+            accessibilityRole="button"
+            accessibilityLabel={`Top story. ${storyLabel(story)}`}
+            accessibilityHint="Opens the story and its comments"
+          >
+            <View className="rounded-[32px] overflow-hidden">
+              <LinearGradient
+                colors={c.gradient}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={{
+                  padding: 24,
+                  minHeight: 260,
+                  justifyContent: "space-between",
+                }}
               >
-                {title}
-              </Text>
+                <View className="absolute rounded-full -top-10 -right-10 w-44 h-44 bg-white/10" />
+                <View className="absolute rounded-full -bottom-12 -left-8 w-36 h-36 bg-white/10" />
 
-              <View className="flex-row items-center mt-6 gap-3">
-                <View className="bg-white rounded-full px-3 py-1.5">
-                  <Text className="text-xs font-bold text-accent-600">
-                    ▲ {points}
+                <View className="flex-row items-center">
+                  <View className="bg-white/20 rounded-full px-3 py-1.5">
+                    <Text className="text-xs font-bold tracking-widest text-white">
+                      🔥 #1 TRENDING
+                    </Text>
+                  </View>
+                </View>
+
+                <Text
+                  className="mt-6 text-3xl font-extrabold leading-9 text-white"
+                  numberOfLines={4}
+                >
+                  {title}
+                </Text>
+
+                <View className="flex-row items-center gap-3 mt-6">
+                  <View className="bg-white rounded-full px-3 py-1.5">
+                    <Text className="text-xs font-bold text-accent-600">
+                      ▲ {points}
+                    </Text>
+                  </View>
+                  <Text className="text-sm text-white/80">💬 {comments}</Text>
+                  <Text
+                    className="flex-1 text-sm text-white/70"
+                    numberOfLines={1}
+                  >
+                    {domain}
                   </Text>
                 </View>
-                <Text className="text-sm text-white/80">💬 {comments}</Text>
-                <Text
-                  className="text-sm text-white/70 flex-1"
-                  numberOfLines={1}
-                >
-                  {domain}
-                </Text>
-              </View>
-            </LinearGradient>
+              </LinearGradient>
+            </View>
+          </Pressable>
+
+          <View className="absolute top-4 right-4">
+            <BookmarkButton story={story} light />
           </View>
-        </Pressable>
+        </View>
       </Animated.View>
     </Animated.View>
   );

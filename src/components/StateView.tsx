@@ -16,16 +16,20 @@ export default function StateView({
   onAction,
 }: Props) {
   return (
-    <View className="items-center justify-center px-10 pt-24">
-      <Text className="text-6xl mb-4">{emoji}</Text>
-      <Text className="text-xl font-bold text-ink text-center">{title}</Text>
-      <Text className="text-muted text-center mt-2">{body}</Text>
+    <View
+      className="items-center justify-center px-10 pt-24"
+      accessibilityLiveRegion="polite"
+    >
+      <Text className="mb-4 text-6xl">{emoji}</Text>
+      <Text className="text-xl font-bold text-center text-ink">{title}</Text>
+      <Text className="mt-2 text-center text-muted">{body}</Text>
       {action && (
         <Pressable
           onPress={onAction}
-          className="mt-6 h-12 px-8 rounded-full bg-accent-500 items-center justify-center active:opacity-80"
+          accessibilityRole="button"
+          className="items-center justify-center h-12 px-8 mt-6 rounded-full bg-accent-500 active:opacity-80"
         >
-          <Text className="text-ink font-semibold">{action}</Text>
+          <Text className="font-semibold text-ink">{action}</Text>
         </Pressable>
       )}
     </View>

@@ -152,13 +152,21 @@ export default function Feed() {
           <Text className="text-xs font-semibold tracking-widest text-accent-300">
             {today}
           </Text>
-          <Text className="mt-1 text-4xl font-black text-ink">Tech News</Text>
+          <Text
+            accessibilityRole="header"
+            className="mt-1 text-4xl font-black text-ink"
+          >
+            Tech News
+          </Text>
         </View>
         <View className="flex-row items-center gap-2">
           <LiveDot />
           <Pressable
             onPress={toggleSearch}
-            className="items-center justify-center w-10 h-10 border rounded-full bg-card border-line active:opacity-80"
+            accessibilityRole="button"
+            accessibilityLabel={searchOpen ? "Close search" : "Open search"}
+            accessibilityState={{ expanded: searchOpen }}
+            className="items-center justify-center border rounded-full w-11 h-11 bg-card border-line active:opacity-80"
           >
             <Ionicons
               name={searchOpen ? "close" : "search"}

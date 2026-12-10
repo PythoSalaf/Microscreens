@@ -15,6 +15,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { useDarkScope } from "../hooks/useDarkScope";
+import { useEntering, useMotion } from "../hooks/useMotion";
 
 type Props = { onDone: () => void };
 
@@ -23,8 +24,20 @@ export default function BrandSplash({ onDone }: Props) {
   const logo = useSharedValue(0);
   const ring = useSharedValue(0);
   const out = useSharedValue(1);
+  const { reduced } = useMotion();
+  const textEntering = useEntering(500);
 
   useEffect(() => {
+    if (reduced) {
+      logo.value = 1;
+      out.value = withDelay(
+        600,
+        withTiming(0, { duration: 200 }, (finished) => {
+          if (finished) runOnJS(onDone)();
+        }),
+      );
+      return;
+    }
     logo.value = withSpring(1, { damping: 10, stiffness: 120 });
     ring.value = withDelay(
       250,
@@ -87,10 +100,7 @@ export default function BrandSplash({ onDone }: Props) {
           </Animated.View>
         </View>
 
-        <Animated.View
-          entering={FadeInDown.delay(500).springify().damping(14)}
-          className="items-center mt-8"
-        >
+        <Animated.View entering={textEntering} className="items-center mt-8">
           <Text className="text-3xl font-black text-ink">Microscreens</Text>
           <Text className="mt-2 text-sm text-muted">50 days. 50 builds.</Text>
         </Animated.View>

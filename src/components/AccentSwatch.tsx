@@ -39,7 +39,8 @@ export default function AccentSwatch({
     <Pressable
       onPress={onPress}
       hitSlop={6}
-      accessibilityRole="button"
+      accessibilityRole="radio"
+      accessibilityState={{ selected }}
       accessibilityLabel={`${label} accent`}
       className="items-center justify-center w-12 h-12"
     >

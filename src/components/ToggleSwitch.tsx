@@ -6,10 +6,12 @@ import Animated, {
   useSharedValue,
   withSpring,
 } from "react-native-reanimated";
+import { useThemeColors } from "../hooks/useThemeColors";
 
-type Props = { value: boolean; onChange: (v: boolean) => void };
+type Props = { value: boolean; onChange: (v: boolean) => void; label: string };
 
-export default function ToggleSwitch({ value, onChange }: Props) {
+export default function ToggleSwitch({ value, onChange, label }: Props) {
+  const { line, accent } = useThemeColors();
   const p = useSharedValue(value ? 1 : 0);
 
   useEffect(() => {
@@ -17,7 +19,7 @@ export default function ToggleSwitch({ value, onChange }: Props) {
   }, [value]);
 
   const track = useAnimatedStyle(() => ({
-    backgroundColor: interpolateColor(p.value, [0, 1], ["#1E293B", "#6366F1"]),
+    backgroundColor: interpolateColor(p.value, [0, 1], [line, accent]),
   }));
 
   const knob = useAnimatedStyle(() => ({
@@ -25,12 +27,18 @@ export default function ToggleSwitch({ value, onChange }: Props) {
   }));
 
   return (
-    <Pressable onPress={() => onChange(!value)} hitSlop={8}>
+    <Pressable
+      onPress={() => onChange(!value)}
+      hitSlop={10}
+      accessibilityRole="switch"
+      accessibilityLabel={label}
+      accessibilityState={{ checked: value }}
+    >
       <Animated.View
         style={track}
-        className="w-14 h-8 rounded-full justify-center px-1"
+        className="justify-center h-8 px-1 rounded-full w-14"
       >
-        <Animated.View style={knob} className="w-6 h-6 rounded-full bg-white" />
+        <Animated.View style={knob} className="w-6 h-6 bg-white rounded-full" />
       </Animated.View>
     </Pressable>
   );

@@ -19,12 +19,14 @@ type SettingsState = {
   haptics: boolean;
   themeMode: ThemeMode;
   accent: AccentId;
+  reduceMotion: boolean;
   setDefaultTopic: (id: string) => void;
   setDensity: (d: Density) => void;
   setTextSize: (t: TextSize) => void;
   setHaptics: (on: boolean) => void;
   setThemeMode: (m: ThemeMode) => void;
   setAccent: (a: AccentId) => void;
+  setReduceMotion: (on: boolean) => void;
 };
 
 export const useSettings = create<SettingsState>()(
@@ -36,12 +38,14 @@ export const useSettings = create<SettingsState>()(
       haptics: true,
       themeMode: "dark",
       accent: "indigo",
+      reduceMotion: false,
       setDefaultTopic: (defaultTopic) => set({ defaultTopic }),
       setDensity: (density) => set({ density }),
       setTextSize: (textSize) => set({ textSize }),
       setHaptics: (haptics) => set({ haptics }),
       setThemeMode: (themeMode) => set({ themeMode }),
       setAccent: (accent) => set({ accent }),
+      setReduceMotion: (reduceMotion) => set({ reduceMotion }),
     }),
     {
       name: "settings",

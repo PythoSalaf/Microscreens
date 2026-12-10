@@ -37,6 +37,8 @@ export default function SearchBar({ open, value, onChange }: Props) {
     <Animated.View
       style={[style, { overflow: "hidden" }]}
       pointerEvents={open ? "auto" : "none"}
+      accessibilityElementsHidden={!open}
+      importantForAccessibility={open ? "auto" : "no-hide-descendants"}
     >
       <View className="h-[52px] flex-row items-center bg-card border border-line rounded-2xl px-4">
         <Ionicons name="search" size={18} color="#64748B" />
@@ -49,7 +51,7 @@ export default function SearchBar({ open, value, onChange }: Props) {
           returnKeyType="search"
           autoCapitalize="none"
           autoCorrect={false}
-          className="flex-1 text-base text-ink mx-3"
+          className="flex-1 mx-3 text-base text-ink"
         />
         {value.length > 0 && (
           <Pressable onPress={() => onChange("")} hitSlop={10}>

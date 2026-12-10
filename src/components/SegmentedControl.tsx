@@ -12,12 +12,14 @@ type Props<T extends string> = {
   options: Option<T>[];
   value: T;
   onChange: (v: T) => void;
+  label: string;
 };
 
 export default function SegmentedControl<T extends string>({
   options,
   value,
   onChange,
+  label,
 }: Props<T>) {
   const w = useSharedValue(0);
   const index = options.findIndex((o) => o.value === value);
@@ -34,30 +36,37 @@ export default function SegmentedControl<T extends string>({
 
   return (
     <View
-      className="flex-row bg-app border border-line rounded-full p-1"
+      accessibilityRole="radiogroup"
+      accessibilityLabel={label}
+      className="flex-row p-1 border rounded-full bg-app border-line"
       onLayout={(e) => {
         w.value = (e.nativeEvent.layout.width - 10) / options.length;
       }}
     >
       <Animated.View
         style={pill}
-        className="absolute top-1 bottom-1 left-1 rounded-full bg-accent-500"
+        className="absolute rounded-full top-1 bottom-1 left-1 bg-accent-500"
       />
-      {options.map((o) => (
-        <Pressable
-          key={o.value}
-          onPress={() => onChange(o.value)}
-          className="flex-1 h-9 items-center justify-center"
-        >
-          <Text
-            className={`text-sm font-semibold ${
-              o.value === value ? "text-ink" : "text-muted"
-            }`}
+      {options.map((o) => {
+        const on = o.value === value;
+        return (
+          <Pressable
+            key={o.value}
+            onPress={() => onChange(o.value)}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: on }}
+            accessibilityLabel={o.label}
+            className="flex-1 min-h-[44px] items-center justify-center py-1"
           >
-            {o.label}
-          </Text>
-        </Pressable>
-      ))}
+            <Text
+              maxFontSizeMultiplier={1.3}
+              className={`text-sm font-semibold ${on ? "text-white" : "text-muted"}`}
+            >
+              {o.label}
+            </Text>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }

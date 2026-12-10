@@ -19,9 +19,14 @@ export default function Saved() {
         <Text className="text-xs font-semibold tracking-widest text-accent-300">
           YOUR READING LIST
         </Text>
-        <Text className="text-4xl font-black text-ink mt-1">Saved</Text>
+        <Text
+          accessibilityRole="header"
+          className="mt-1 text-4xl font-black text-ink"
+        >
+          Saved
+        </Text>
         {saved.length > 0 && (
-          <Text className="text-muted mt-1">Swipe left to remove</Text>
+          <Text className="mt-1 text-muted">Swipe left to remove</Text>
         )}
       </View>
 
@@ -40,7 +45,12 @@ export default function Saved() {
           contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 32 }}
           renderItem={({ item, index }) => (
             <SwipeRow onRemove={() => remove(item.id)}>
-              <StoryCard story={item} index={index} showRank={false} />
+              <StoryCard
+                story={item}
+                index={index}
+                showRank={false}
+                onRemove={() => remove(item.id)}
+              />
             </SwipeRow>
           )}
         />

@@ -42,6 +42,8 @@ export default function TopicChips({ topics, active, onChange }: Props) {
       showsHorizontalScrollIndicator={false}
       style={{ flexGrow: 0 }}
       contentContainerStyle={{ paddingHorizontal: 24, paddingVertical: 8 }}
+      accessibilityRole="radiogroup"
+      accessibilityLabel="Topics"
     >
       <View className="flex-row gap-2">
         <Animated.View
@@ -61,12 +63,16 @@ export default function TopicChips({ topics, active, onChange }: Props) {
                   [t.id]: { x: lx, w: width },
                 }));
               }}
-              className={`px-4 py-2 rounded-full border ${
+              accessibilityRole="radio"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={`${t.label} topic`}
+              className={`min-h-[44px] justify-center px-4 rounded-full border ${
                 on ? "border-transparent" : "border-line"
               }`}
             >
               <Text
-                className={`text-sm font-semibold ${on ? "text-ink" : "text-muted"}`}
+                maxFontSizeMultiplier={1.3}
+                className={`text-sm font-semibold ${on ? "text-white" : "text-muted"}`}
               >
                 {t.label}
               </Text>

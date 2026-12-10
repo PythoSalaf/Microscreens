@@ -9,6 +9,7 @@ import {
   ScrollView,
   Text,
   View,
+  useWindowDimensions,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AccentPicker from "../components/AccentPicker";
@@ -20,6 +21,7 @@ import ThemedStatusBar from "../components/ThemedStatusBar";
 import ToggleSwitch from "../components/ToggleSwitch";
 import { TOPICS } from "../data/topics";
 import { useHaptics } from "../hooks/useHaptics";
+import { useMotion } from "../hooks/useMotion";
 import { useThemeColors } from "../hooks/useThemeColors";
 import { persister, queryClient } from "../lib/queryClient";
 import { useAuth } from "../store/useAuth";
@@ -31,6 +33,8 @@ const REPO_URL = "https://github.com/PythoSalaf/Microscreens";
 export default function Settings() {
   const router = useRouter();
   const { tap } = useHaptics();
+  const { system } = useMotion();
+  const { fontScale } = useWindowDimensions();
   const c = useThemeColors();
 
   const {
@@ -40,12 +44,14 @@ export default function Settings() {
     haptics,
     themeMode,
     accent,
+    reduceMotion,
     setDefaultTopic,
     setDensity,
     setTextSize,
     setHaptics,
     setThemeMode,
     setAccent,
+    setReduceMotion,
   } = useSettings();
 
   const version = Constants.expoConfig?.version ?? "1.0.0";
@@ -93,11 +99,18 @@ export default function Settings() {
       <View className="flex-row items-center px-6 pt-2 pb-4">
         <Pressable
           onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
           className="items-center justify-center border rounded-full w-11 h-11 bg-card border-line active:opacity-80"
         >
           <Ionicons name="chevron-back" size={22} color={c.ink} />
         </Pressable>
-        <Text className="ml-4 text-3xl font-black text-ink">Settings</Text>
+        <Text
+          accessibilityRole="header"
+          className="ml-4 text-3xl font-black text-ink"
+        >
+          Settings
+        </Text>
       </View>
 
       <ScrollView
@@ -116,6 +129,7 @@ export default function Settings() {
             stacked
           >
             <SegmentedControl
+              label="Theme"
               options={[
                 { value: "light", label: "Light" },
                 { value: "dark", label: "Dark" },
@@ -154,6 +168,7 @@ export default function Settings() {
             stacked
           >
             <PillSelect
+              label="Default topic"
               options={TOPICS.map((t) => ({ value: t.id, label: t.label }))}
               value={defaultTopic}
               onChange={(v) => {
@@ -171,6 +186,7 @@ export default function Settings() {
             last
           >
             <SegmentedControl
+              label="Card density"
               options={[
                 { value: "comfortable", label: "Comfortable" },
                 { value: "compact", label: "Compact" },
@@ -193,6 +209,7 @@ export default function Settings() {
             last
           >
             <SegmentedControl
+              label="Reading size"
               options={[
                 { value: "small", label: "Small" },
                 { value: "medium", label: "Medium" },
@@ -210,7 +227,37 @@ export default function Settings() {
           </SettingsRow>
         </SettingsSection>
 
-        <SettingsSection title="FEEL" delay={240}>
+        <SettingsSection title="ACCESSIBILITY" delay={240}>
+          <SettingsRow
+            icon="pulse-outline"
+            title="Reduce motion"
+            subtitle={
+              system
+                ? "Already on in your phone's settings"
+                : "Fewer animations and effects"
+            }
+          >
+            <ToggleSwitch
+              label="Reduce motion"
+              value={reduceMotion}
+              onChange={(v) => {
+                setReduceMotion(v);
+                if (v) Haptics.selectionAsync();
+              }}
+            />
+          </SettingsRow>
+
+          <SettingsRow
+            icon="text-outline"
+            title="System text size"
+            subtitle="Change it in your phone's Display settings"
+            last
+          >
+            <Text className="text-muted">{fontScale.toFixed(2)}×</Text>
+          </SettingsRow>
+        </SettingsSection>
+
+        <SettingsSection title="FEEL" delay={320}>
           <SettingsRow
             icon="phone-portrait-outline"
             title="Haptic feedback"
@@ -218,6 +265,7 @@ export default function Settings() {
             last
           >
             <ToggleSwitch
+              label="Haptic feedback"
               value={haptics}
               onChange={(v) => {
                 setHaptics(v);
@@ -227,7 +275,7 @@ export default function Settings() {
           </SettingsRow>
         </SettingsSection>
 
-        <SettingsSection title="DATA" delay={320}>
+        <SettingsSection title="DATA" delay={400}>
           <SettingsRow
             icon="trash-outline"
             title="Clear cached stories"
@@ -249,7 +297,7 @@ export default function Settings() {
           />
         </SettingsSection>
 
-        <SettingsSection title="ABOUT" delay={400}>
+        <SettingsSection title="ABOUT" delay={480}>
           <SettingsRow icon="information-circle-outline" title="Version">
             <Text className="text-muted">{version}</Text>
           </SettingsRow>
@@ -263,7 +311,7 @@ export default function Settings() {
         </SettingsSection>
 
         <Text className="mt-2 text-xs text-center text-faint">
-          Day 9 of 50 · Built in public
+          Day 10 of 50 · Built in public
         </Text>
       </ScrollView>
     </SafeAreaView>
