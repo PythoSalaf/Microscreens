@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
 import * as Haptics from "expo-haptics";
-import { useRouter } from "expo-router";
+import { useGuardedRouter } from "../hooks/useGuardedRouter";
 import {
   Alert,
   Linking,
@@ -31,7 +31,7 @@ import { TEXT_CLASSES, useSettings } from "../store/useSettings";
 const REPO_URL = "https://github.com/PythoSalaf/Microscreens";
 
 export default function Settings() {
-  const router = useRouter();
+  const router = useGuardedRouter();
   const { tap } = useHaptics();
   const { system } = useMotion();
   const { fontScale } = useWindowDimensions();

@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import { useRouter } from "expo-router";
+import { useGuardedRouter } from "../hooks/useGuardedRouter";
 import ThemedStatusBar from "../components/ThemedStatusBar";
 import { Alert, Pressable, Text, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -14,7 +14,7 @@ export default function Profile() {
   const user = useAuth((s) => s.user);
   const signOut = useAuth((s) => s.signOut);
   const savedCount = useSaved((s) => s.saved.length);
-  const router = useRouter();
+  const router = useGuardedRouter();
   const replayOnboarding = useAuth((s) => s.replayOnboarding);
   const c = useThemeColors();
 

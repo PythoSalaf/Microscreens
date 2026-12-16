@@ -1,8 +1,8 @@
-import { useRouter } from "expo-router";
 import { Story } from "../types/story";
+import { useGuardedRouter } from "./useGuardedRouter";
 
 export function useOpenStory() {
-  const router = useRouter();
+  const router = useGuardedRouter();
 
   return (s: Story) =>
     router.push({

@@ -1,6 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useGuardedRouter } from "../hooks/useGuardedRouter";
 import * as WebBrowser from "expo-web-browser";
 import { FlatList, Platform, Pressable, Share, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
@@ -31,7 +32,7 @@ type Params = {
 
 export default function StoryDetail() {
   const p = useLocalSearchParams<Params>();
-  const router = useRouter();
+  const router = useGuardedRouter();
   const { tap } = useHaptics();
   const c = useThemeColors();
   const entering = useEntering();
@@ -83,7 +84,7 @@ export default function StoryDetail() {
         onPress={goBack}
         accessibilityRole="button"
         accessibilityLabel="Close story"
-        className="w-11 h-11 rounded-full bg-card border border-line items-center justify-center active:opacity-80"
+        className="items-center justify-center border rounded-full w-11 h-11 bg-card border-line active:opacity-80"
       >
         <Ionicons name="chevron-down" size={22} color={c.ink} />
       </Pressable>
@@ -94,11 +95,11 @@ export default function StoryDetail() {
             onPress={onShare}
             accessibilityRole="button"
             accessibilityLabel="Share story"
-            className="w-11 h-11 rounded-full bg-card border border-line items-center justify-center active:opacity-80"
+            className="items-center justify-center border rounded-full w-11 h-11 bg-card border-line active:opacity-80"
           >
             <Ionicons name="share-outline" size={22} color={c.ink} />
           </Pressable>
-          <View className="w-11 h-11 rounded-full bg-card border border-line items-center justify-center">
+          <View className="items-center justify-center border rounded-full w-11 h-11 bg-card border-line">
             <BookmarkButton story={story} className="p-0" />
           </View>
         </View>
@@ -162,17 +163,17 @@ export default function StoryDetail() {
                 {story.domain}
               </Text>
             </View>
-            <Text className="text-2xl font-extrabold text-white leading-8 mt-4">
+            <Text className="mt-4 text-2xl font-extrabold leading-8 text-white">
               {story.title}
             </Text>
-            <View className="flex-row items-center mt-5 gap-3">
+            <View className="flex-row items-center gap-3 mt-5">
               <View className="bg-white rounded-full px-3 py-1.5">
                 <Text className="text-xs font-bold text-accent-600">
                   ▲ {story.points}
                 </Text>
               </View>
               <Text className="text-sm text-white/80">💬 {story.comments}</Text>
-              <Text className="text-sm text-white/70 flex-1" numberOfLines={1}>
+              <Text className="flex-1 text-sm text-white/70" numberOfLines={1}>
                 by {story.author}
               </Text>
             </View>
@@ -184,15 +185,15 @@ export default function StoryDetail() {
         onPress={() => WebBrowser.openBrowserAsync(story.url)}
         accessibilityRole="link"
         accessibilityLabel="Open article in browser"
-        className="h-14 rounded-full bg-accent-500 flex-row items-center justify-center gap-2 active:opacity-80"
+        className="flex-row items-center justify-center gap-2 rounded-full h-14 bg-accent-500 active:opacity-80"
       >
-        <Text className="text-white font-semibold text-base">Open article</Text>
+        <Text className="text-base font-semibold text-white">Open article</Text>
         <Ionicons name="open-outline" size={18} color="#FFFFFF" />
       </Pressable>
 
       <Text
         accessibilityRole="header"
-        className="text-xl font-bold text-ink mt-8 mb-4"
+        className="mt-8 mb-4 text-xl font-bold text-ink"
       >
         Top comments
       </Text>

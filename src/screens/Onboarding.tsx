@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Pressable, Text, View, useWindowDimensions } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { useAuth } from "../store/useAuth";
-import { useRouter } from "expo-router";
+import { useGuardedRouter } from "../hooks/useGuardedRouter";
 import { useDarkScope } from "../hooks/useDarkScope";
 import Animated, {
   interpolateColor,
@@ -17,7 +17,7 @@ import { slides } from "../data/slides";
 
 export default function Onboarding() {
   const { width } = useWindowDimensions();
-  const router = useRouter();
+  const router = useGuardedRouter();
   const x = useSharedValue(0);
   const listRef = useRef<Animated.FlatList<(typeof slides)[number]>>(null);
   const [index, setIndex] = useState(0);
@@ -90,7 +90,7 @@ export default function Onboarding() {
             <Pagination count={slides.length} x={x} width={width} />
             <Pressable
               onPress={next}
-              className="items-center justify-center bg-accent-500 rounded-full h-14 active:opacity-80"
+              className="items-center justify-center rounded-full bg-accent-500 h-14 active:opacity-80"
             >
               <Text className="text-base font-semibold text-ink">
                 {isLast ? "Read the news" : "Next"}

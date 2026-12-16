@@ -1,19 +1,27 @@
 import "../../global.css";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { Stack, useRouter } from "expo-router";
+import type { ErrorBoundaryProps } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useState } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import BrandSplash from "../components/BrandSplash";
+import ErrorScreen from "../components/ErrorScreen";
 import { DAY, persister, queryClient } from "../lib/queryClient";
+import { shouldPersist } from "../lib/persistFilter";
 import { useAuth } from "../store/useAuth";
 import { usePendingLink } from "../store/usePendingLink";
-import { shouldPersist } from "../lib/persistFilter";
+import { startSavedSync } from "../store/syncSaved";
 import { SURFACES } from "../theme/palette";
 import ThemeProvider, { useTheme } from "../theme/ThemeProvider";
 
 SplashScreen.preventAutoHideAsync();
+startSavedSync();
+
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  return <ErrorScreen error={error} onRetry={retry} />;
+}
 
 function AppStack() {
   const router = useRouter();
