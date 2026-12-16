@@ -9,6 +9,7 @@ import BrandSplash from "../components/BrandSplash";
 import { DAY, persister, queryClient } from "../lib/queryClient";
 import { useAuth } from "../store/useAuth";
 import { usePendingLink } from "../store/usePendingLink";
+import { shouldPersist } from "../lib/persistFilter";
 import { SURFACES } from "../theme/palette";
 import ThemeProvider, { useTheme } from "../theme/ThemeProvider";
 
@@ -74,7 +75,12 @@ export default function Layout() {
         <ThemeProvider>
           <PersistQueryClientProvider
             client={queryClient}
-            persistOptions={{ persister, maxAge: DAY, buster: "v1" }}
+            persistOptions={{
+              persister,
+              maxAge: DAY,
+              buster: "v2",
+              dehydrateOptions: { shouldDehydrateQuery: shouldPersist },
+            }}
           >
             <AppStack />
           </PersistQueryClientProvider>
